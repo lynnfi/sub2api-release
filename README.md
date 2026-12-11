@@ -7,7 +7,7 @@ mumulake-api 是一个 AI API 网关，用 Docker 部署（网关 + PostgreSQL +
 
 ## 当前版本
 
-**`0.2.28-xm.7`**
+**`0.2.28-xm.10`**
 
 只使用这里写的版本号。Releases 页里的其他版本不一定有对应的 Docker 镜像。
 
@@ -41,7 +41,7 @@ sysctl -w vm.swappiness=10 && echo vm.swappiness=10 > /etc/sysctl.d/99-swappines
 2. 从镜像取出部署文件并安装：
 
    ```bash
-   VER=0.2.28-xm.7
+   VER=0.2.28-xm.10
    IMG=registry.cn-hangzhou.aliyuncs.com/mumulake/mumulake-api
    mkdir -p /opt/mumulake-api && cd /opt/mumulake-api
    docker pull $IMG:$VER
