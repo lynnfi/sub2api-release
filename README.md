@@ -7,7 +7,7 @@ mumulake-api 是一个 AI API 网关，用 Docker 部署（网关 + PostgreSQL +
 
 ## 当前版本
 
-**`0.2.29-xm.9`**
+**`0.2.30-xm.1`**
 
 只使用这里写的版本号。Releases 页里的其他版本不一定有对应的 Docker 镜像。
 
@@ -16,7 +16,7 @@ mumulake-api 是一个 AI API 网关，用 Docker 部署（网关 + PostgreSQL +
 - Linux x86_64 或 arm64，建议 2 核 4G、磁盘 40G 以上
 - Docker Engine 24+，带 `docker compose` 插件
 - 能访问 `registry.cn-hangzhou.aliyuncs.com`（镜像仓库公开，不需要账号）
-- 安全组 / 防火墙放行 8080（前面有 HTTPS 反向代理时只放行 80/443）
+- 安全组 / 防火墙放行 8080（前面有 HTTPS 反向代理时只放行 80/443）和 8443（Claude Code 指纹采集端口，需直连，不经过反向代理 / CDN）
 
 内存 2G 以下且没有 swap 时，先加 swap，否则首次初始化数据库时可能内存不足：
 
@@ -41,7 +41,7 @@ sysctl -w vm.swappiness=10 && echo vm.swappiness=10 > /etc/sysctl.d/99-swappines
 2. 从镜像取出部署文件并安装：
 
    ```bash
-   VER=0.2.29-xm.9
+   VER=0.2.30-xm.1
    IMG=registry.cn-hangzhou.aliyuncs.com/mumulake/mumulake-api
    mkdir -p /opt/mumulake-api && cd /opt/mumulake-api
    docker pull $IMG:$VER
